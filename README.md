@@ -1,107 +1,69 @@
 # BTC Quant Desk
 
-[打开在线工作台](https://cyashbsxj.github.io/Btc-Tranding/) · [更新记录](CHANGELOG.md) · [English guide](#english-guide)
+[打开在线工作台](https://cyashbsxj.github.io/Btc-Tranding/) · [版本记录](CHANGELOG.md) · [English](#english)
 
-BTC Quant Desk 是一款面向 **OKX BTC-USDT-SWAP 永续合约**的浏览器量化研究工具。你可以用公开行情观察市场，比较短线、长线和进阶策略，创建自选策略，对照历史回测和纸面成交。
+面向 OKX BTC-USDT-SWAP 的量化研究与模拟工作台。**公开发行版只做研究与模拟，不提交实盘订单，也不需要交易所密钥。**
 
-**仅供研究与纸面模拟。** 无需交易所 API 密钥，不会向交易所发送订单。页面中的持仓、杠杆对照和盈亏均为模拟结果。
+## 2026.12.18 更新
 
-## 2026.12.16：新版工作台
-
-- 导航移到顶部，窄屏自动换行；刷新仍回到当前页面。点击「策略」后可进入「空白策略」。
-- 空白策略把标注图、指标与规则、模拟回放分开。宽屏左右面板独立滚动，标注图和回放图可分别选区间、用滚轮缩放。
-- 手动点 K 线的价格位置标记开多、开空和平仓，可跨多个片段取样。荧光标注默认只显示交易动作和编号，悬停显示价格和时间；密集区优先保留定位点。
-- 可用标注生成宽松的候选规则，再手动调整；建议只是历史样本线索，不是自动发现或验证了有效策略。首次点「运行策略」后，手动改「入场与风控」会重算原区间；仅标注、清除结果或换区间不会自动开始新一轮。
-- 「我的策略」支持保存、另存、改名和删除。内置规则可转自选，修改指标与入场风控；自由组合和模板可以切换。
-
-详情见[完整更新记录](CHANGELOG.md)。
-
-## 第一次使用
-
-1. 打开[工作台](https://cyashbsxj.github.io/Btc-Tranding/)，在右上角的地球菜单选择简体中文或 English。浏览器会记住语言偏好。
-2. 在「首页」核对行情更新时间，选择 K 线周期。用加减按钮调整可见范围，点击「适配」恢复视图。
-3. 进入「策略」阅读入场、止损、止盈和退出规则。在「回测」选择历史区间，填写初始权益、手续费、滑点与每笔风险，再点击「运行回测」。
-4. 查看净收益、最大回撤、胜率和成交次数。打开「逐笔交易」检查入场价、出场价、费用与退出原因。比较策略时，保持周期、区间和成本假设一致。
-5. 回到首页的纸面模拟区，确认策略、周期和开仓限制后启动。查看「最新决策」和「下次评估」，再到「持仓与成交」核对结果。
-
-> 收盘信号和模拟成交是两个时间点。例如，15 分钟策略在 12:00 收盘后发出信号，按下一根 K 线开盘价模拟入场，通常要等该根 K 线在 12:15 收盘后才能看到成交回报。每日最低开仓目标只作提醒，不会强制开仓。
-
-## 策略库
-
-| 策略 | 观察条件 |
+| 入口 | 今天改了什么 |
 | --- | --- |
-| 顺势假突破收回 | 趋势方向、区间极值收回和成交量，多空分别复核 |
-| 自适应双状态 | 在趋势与震荡之间切换，根据已平仓模拟交易调整过滤条件 |
-| 双状态固定参数 | 用固定门槛比较回踩和均值回归 |
-| 趋势回踩 | EMA 趋势、回踩收复、ADX 与成交量确认 |
-| 区间均值回归 | 弱趋势下的布林带偏离和 RSI 极值 |
-| 唐奇安突破 | 20 根 K 线区间突破与量能确认 |
-| EMA 交叉动量 | EMA20 与 EMA50 交叉，配合趋势和成交量过滤 |
+| 首页与市场研究 | 首页保留原始 K 线、均线和成交量，补充全屏、周期入口、行情来源和更新时间、断线缓存。可关注、置顶和筛选正式策略版本，关注不会启动交易。市场新闻有首页入口；「系统设置」可核对历史 K 线覆盖与缺口。 |
+| 统一界面与策略构建器 | 统一红绿蜡烛、涨跌和盈亏配色：上涨／盈利为绿，下跌／亏损为红，平仓按实际盈亏着色。图上滚轮缩放，左右栏独立滚动，页面仍可整体滚动。构建器可选近期、自选或随机片段；指标参数联动主图／副图，策略预览在图上显示真实模拟开平仓。改规则后的旧结果不冒充新结果。表单与 AND／OR／NOT 节点共用草稿，支持撤销与重做。 |
+| K 线标注：上方研究图 | 独立标注项目支持行情点、时间区间、价格区间、矩形、开平仓配对及自定义类型。原标记可拖到松鼠标的位置，保留所选时间和价格；可右键修改、删除、撤销与重做。旧标注迁移时保留原草稿备份；标注不改行情、账户或正式策略。 |
+| K 线标注：下方模拟回放 | 「参考点」可移动原开平仓，也可添加、删除或撤销。删除模拟开仓按「这根不应开仓」算，连带平仓不重复计数；删除模拟平仓只在保留原开仓、同一片段确实延后平仓时算改善，不放宽硬止损。只删除也能推算；找不到兼顾规则和风控的参数就不改草稿。 |
+| 草稿应用与复核 | 候选先显示旧值、新值和同片段试跑对照；确认才写当前草稿并重跑相同起止区间。可切换「模拟成交／参考点」，对照显示逐笔是否变化及净盈亏、收益率和回撤。对照可折叠，可跳到「入场与止盈止损」编辑，新建空白不会继承上一份对照。 |
+| 策略快照与双引擎对照 | 可冻结草稿或正式版本，固定行情、设置和版本，检查逐笔条件、成本、权益与回撤。浏览器保存实验结果；本机可用 8767 校验服务针对支持的策略比较 JS 和 Python，不支持的配置不会被换成别的策略。 |
+| 样本外验证与独立账本 | 按时间切分训练、验证、测试、最终留出，支持滚动／扩张窗口与隔离根数。浏览器独立账本保存数据与代码指纹、规则版本、报告及失败原因。测试和最终留出各登记一次；失败或刷新不解锁。移动、清除浏览器存储可能导致本地证据丢失，不等于可以重用留出数据调参。 |
+| 模型对照与稳健性 | 对比参数邻域、成本翻倍、合成资金费、延后一根开仓和 50% 仓位成交压力；预设种子抽取上涨／下跌／震荡／高波动开发片段，缺类就标出。最近区间与留出重叠时选连续安全开发区间，标明实际日期与预热；不拼接受保护数据，也不悄悄修改手填区间。 |
+| HMM 与统一风控 | 量化模型新增四状态 HMM，展示状态概率及诊断，评估用前向概率，不把它当涨跌预测。构建器可选择同 K 线周期的 HMM 作为开仓过滤；统一风控覆盖杠杆、保证金、敞口、计划止损、成本、日亏、回撤和连亏等。入场门槛不会挡住已有持仓的退出。 |
+| 模拟交易与影子运行 | 可直接选择支持的内置策略、旧自选策略或构建器版本。用已收盘信号与之后观察到的报价记独立影子日志，过时不补单；浏览器标签需保持打开。旧 Python 模拟账户可另行启用新风控或同周期 HMM，默认关闭，确认后从下一根 K 线判断新开仓；不改已有持仓或历史。 |
+| 策略研究中心 | 可选本地样例、保存版本或冻结快照，按「选基准 → 生成候选 → 本地对照」验证，预算和权限可调。OpenAI 解读为可选本机桥接，只在预览并确认后发送匿名汇总，不发送账户、规则代码、原始 K 线或留出数据，也不生成或自动应用交易规则。 |
 
-策略页显示各策略的具体规则。若同一根 K 线同时触及止盈和止损，结果取决于所选的成交顺序假设。单根 K 线无法还原逐笔价格路径。
+`K 线标注` 上方的研究标注按项目持久保存；下方当次未应用的拖动和删除是临时参考，**刷新前请先留存**。片段内拟合不是样本外有效性，更不是盈利承诺。
 
-## 历史回放与回测怎么选
+## 选择运行方式
 
-- **策略回放**适合核对某笔交易为什么开仓、平仓，以及止盈止损、逐笔保证金和杠杆。手动区间、近期与随机片段用于比较不同市场，不代表样本外验证。
-- **回测**适合在同一套成本、仓位和区间设置下比较回报、回撤、夏普比率和逐笔成交。使用「当前策略回放」可带入策略规则与周期；选「与策略回放相同」还会使用回放区间。自选策略的浏览器回放不计资金费，结果会注明。
-- **最低开仓保证金**是单笔目标下限，不是把所有小单先过滤掉；仍受可用权益、仓位档位、杠杆和单笔上限约束。不满足时会统计跳过。仓位档位按可用权益计算。
-- 网页端根据 OKX 公开历史接口读取数据。无完整 K 线或资金费时，不会把缺失资金费当作零，也不会用较短区间冒充所选区间。公开版没有本机资金费归档，长区间可能无法运行；优先缩短区间或使用明确不计资金费的自选回放。
+| 功能 | GitHub Pages | 本机工作台 |
+| --- | --- | --- |
+| 界面、公开行情、K 线标注、策略构建、浏览器回测／研究 | 支持；取决于浏览器网络、公开行情覆盖和本地存储 | 支持；可通过本机行情服务获取数据 |
+| 影子运行 | 页面入口可见；实时报价需要本机 8766 行情服务，请使用本机版 | 支持手动启动，关闭或休眠的标签页不持续运行 |
+| 旧 Python 模拟账户、JS／Python 冻结对照、可选 OpenAI 解读 | 不运行 Python 服务 | 分别使用 8766、8767、8768 |
 
-## 图表导出和快捷操作
+浏览器数据按来源隔离：同一台电脑上的 `github.io` 与 `127.0.0.1` 不是同一个工作区，不共享草稿、实验或账户。公开仓库不含实际账户文件、日志、缓存、个人标注或 API 密钥。长历史区间可能缺行情或资金费，缺失不当作零。
 
-- 在「概念分析 → 主题强度对比 → 导出格式」中同时勾选 **PNG、SVG、PDF**，再点击对应的下载按钮。绿色代表上涨，红色代表下跌。主题涨跌幅按成分永续合约的 24 小时涨跌幅等权计算。
-- 点击滚轮数字可直接输入，长按加减按钮可加速。方向键调整一步，Page Up / Page Down 调整十步，Home / End 到达上下限。
-- 导出菜单支持键盘和触控。用方向键移动、空格切换选项、Esc 关闭。界面会遵循系统的减少动态效果设置。
+### 本机启动
 
-## 数据、刷新与保存
-
-| 内容 | 数据来源或更新方式 |
-| --- | --- |
-| 价格、K 线、资金费率与持仓量 | OKX 公开接口。前台行情约每 5 秒、K 线约每 15 秒刷新 |
-| 主题与成分 | 约每 60 秒刷新 |
-| 新闻与事件 | PANews、CoinDesk、Cointelegraph、Decrypt，部分经 RSS2JSON 获取。约每 5 分钟刷新，标题保留原文 |
-| 纸面模拟 | 按所选周期的已收盘 K 线评估。网页恢复可见或网络重连时尝试补算 |
-
-**GitHub Pages 提供静态网页。** 仓库不包含本机服务、纸面账户记录、API 密钥或下单接口。 策略计算在浏览器中执行。关闭页面、设备休眠或标签页被系统挂起时，模拟无法持续运行。重新打开会根据已保存的起点和可用历史行情重算。历史缺失时需等待同步，补算不能重现真实撮合。
-
-模拟配置、会话起点、回测偏好和语言选择存放在当前浏览器的本地存储中。请使用同一浏览器、同一用户配置和相同的网址路径。更换设备、切换到本地网址、清除网站数据或退出隐私窗口都可能导致原记录不可见。**重置模拟或开启新一轮前请先留存需要的结果。**
-
-## 本地运行
-
-下载仓库并解压，在包含 `index.html` 的目录打开终端。使用 Python 3 启动静态服务。
+下载或克隆仓库，在根目录运行：
 
 ```sh
-python -m http.server 8080 --bind 127.0.0.1
+python -m pip install "requests>=2.32"
+python btc_quant_server.py --open-browser
 ```
 
-打开 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。macOS 或 Linux 可将 `python` 替换为 `python3`。按 Ctrl+C 停止。网页已打包，无需安装 npm 依赖。行情、新闻与首次加载 Pyodide 计算环境需要联网。
+在 Windows 上也可双击 `start-paper.cmd`，它会尝试启动 8767 校验服务并打开 [本机工作台](http://127.0.0.1:8766/)。用前台命令手动启动时，可在另一个终端运行 `python -B btc_frozen_parity.py` 启动对照服务。所有服务保持本机回环监听。只看静态页面可运行 `python -m http.server 8080 --bind 127.0.0.1`，然后打开 [静态预览](http://127.0.0.1:8080/)。
 
-## 常见问题
+可选 AI 解读：执行 `python -B btc_research_api.py` 或双击 `start-research-api.cmd`，从本机环境读取 OpenAI API 密钥或在终端隐藏输入。工作台「研究中心」先检查连接；检查只验证模型访问，真实解读需要单独 API 账单并每次确认。不要把密钥写进仓库或网页。关闭桥接不会停止模拟账户。
 
-- **行情显示过期或 Failed to fetch**　检查当前网络能否访问 OKX，核对设备时间。恢复网络后切回页面，等待补齐最新收盘数据。无需重置模拟。
-- **回测加载时间较长**　首次运行需从 jsDelivr 加载 Pyodide，并分页读取历史数据。可先选较短区间，查看回测状态栏中的用时或错误。
-- **行情正常但没有开仓**　查看最新决策中尚未满足的条件，并检查每日开仓上限。观望是有效的策略判断。
-- **没看到新版**　用 Ctrl+F5 强制刷新。清除网站存储会影响模拟记录。
+## 新手从哪开始
 
-## English guide
+1. **策略试验**：量化策略 → 策略构建器 → 选近期／自选片段 → 运行图上策略。点开平仓复查实际指标和参数。
+2. **标注改规则**：量化策略 → K 线标注 → 运行模拟回放 → 切到「参考点」 → 移动、添加或删除标记 → 「按参考点推参数」 → 确认后重跑。
+3. **验证，不追着样本调**：回测中心 → 固定策略快照 → 看同成本对照和样本外表现。模拟成交无法还原真实盘口队列、强平和资金费；未建模的成本或风险以页面口径为准。
 
-[Launch BTC Quant Desk](https://cyashbsxj.github.io/Btc-Tranding/) and select **English** from the globe menu. The dashboard uses public OKX BTC-USDT-SWAP data. It requires no exchange credentials and places no live orders.
+## 已知边界
 
-1. **Home** — Check the feed timestamp and candle interval.
-2. **Strategies → Blank strategy** — Annotate trades, review or edit suggested rules, and click **Run strategy**. Manual entry and risk changes then refresh the same simulation window. Use consistent history and cost assumptions for comparisons.
-3. **Backtest** — Set equity, fees, slippage and risk. Review drawdown, trade count and individual fills alongside net returns.
-4. **Paper trading** — Start a session and check the latest decision. Signals are evaluated at candle close. Simulated entries use the next open and appear after that candle closes.
-5. **Themes** — Select PNG, SVG and PDF together under **Export formats**, then use the individual download buttons.
+- 上方 K 线标注发布的是 V2 P0，未承诺完整的后续样本研究和策略生成系统；已有的下方回放反推是另一套功能。
+- Python 受限解释器和隔离 SQLite 账本是测试基础件，没有作为任意 Python 策略入口或新的多账户实时执行器部署。
+- 可选 OpenAI 桥接有模拟接口验收，未替用户用真实密钥发送请求。HMM 概率、模拟盈亏、压力场景均不代表真实交易胜率。
+- 公开源码排除了遗留的实盘下单入口；本次发布没有重启或改动已有本机模拟账户。
 
-GitHub Pages hosts a static app. Computation pauses when the browser closes or suspends the page. Return to the same browser profile and URL to replay available closed candles. Clearing site storage may erase session settings. Public funding and candle availability limit long backtests; missing funding is not treated as zero. To run locally, serve this directory with `python -m http.server 8080 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8080/).
+## 复现与致谢
 
-## 技术与致谢 / Credits
+Windows Chrome 可运行 `node tests/desk_workspace_manual_refs.cjs index.html` 和 `node tests/desk_annotation_v2_browser.cjs index.html`。Python 可用 `python -m unittest discover -s tests -p "*_test.py"` 运行离线用例。
 
-- [OKX API](https://www.okx.com/docs-v5/en/) · [Pyodide](https://pyodide.org/) · [RSS2JSON](https://rss2json.com/)
-- [UI Moments](https://github.com/guanmo-ai/ui-moments/tree/a82d4693aa965034e676f0abf3bd4fcbdac8243c) — 滚轮步进器与多选菜单示例
-- [Microsoft Fluent UI](https://github.com/microsoft/fluentui) · [React](https://react.dev/) · [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)
+数据与组件：[OKX](https://www.okx.com/docs-v5/en/) · [Pyodide](https://pyodide.org/) · [UI Moments](https://github.com/guanmo-ai/ui-moments) · [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) · [Fluent UI](https://github.com/microsoft/fluentui) · [React](https://react.dev/)。相应许可声明保留在页面中。
 
-第三方组件与字体的版权和许可声明保留在 `index.html` 中。
+## English
 
-历史回测和纸面模拟无法完整反映交易延迟、流动性、滑点或强平过程。历史收益不保证未来表现。  
-Backtests and paper fills cannot fully reproduce execution or liquidation. Past results do not guarantee future performance.
+[Open the static workbench](https://cyashbsxj.github.io/Btc-Tranding/). This version adds shared chart controls, project-scoped candle annotations, replay-based editing with negative examples, frozen backtests, protected holdouts, robustness checks, and optional HMM entry filtering. GitHub Pages does not run the Python simulator, the local shadow quote feed, or the optional OpenAI bridge. Those run on your own machine using the commands above. Research and paper simulation only; no live-order route is included in this distribution.

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.err
+*.sqlite*
+*.db
+paper_*.json
+paper-backups/
+node_modules/
