@@ -1,0 +1,35 @@
+name: Refresh public OKX snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public_market_snapshot.py', '.github/workflows/market-snapshot.yml']
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: public-okx-snapshot
+  cancel-in-progress: false
+jobs:
+  market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate public candles and update snapshot branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/market-data"
+          if git ls-remote --exit-code --heads origin market-data; then
+            git fetch origin refs/heads/market-data:refs/remotes/origin/market-data
+            git worktree add --detach "$out" origin/market-data
+          else
+            git worktree add --detach "$out" HEAD
+          fi
+          python3 -B public_market_snapshot.py "$out/market/okx-btc-swap.json"
+          git -C "$out" add market/okx-btc-swap.json
+          if git -C "$out" diff --cached --quiet; then exit 0; fi
+          git -C "$out" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public OKX market snapshot'
+          git -C "$out" push origin HEAD:refs/heads/market-data
